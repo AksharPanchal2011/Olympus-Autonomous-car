@@ -10,7 +10,7 @@ Akshar Panchal · Dhrishat Shah · Aaron Gondaliya · Vedan Maheshwari
 
 *The real car, driving itself on our practice track. The hand is only carrying the battery for the Raspberry Pi.*
 
-**[▶ Watch the 50-second showcase](media/olympus-showcase.mp4)**
+**[▶ Watch the 46-second showcase](media/olympus-showcase.mp4)**
 
 </div>
 
