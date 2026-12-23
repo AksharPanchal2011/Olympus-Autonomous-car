@@ -8,7 +8,12 @@
 
 **What worked.** The car now works out its position on the road in centimetres. It uses the camera's height and angle to convert lane tape in the picture into points on the floor, and combines that with the IMU. It then follows a smooth path out, past the obstacle and back, correcting itself on every frame.
 
-With this and the fixes below, the final version finished 8 of 8 simulator runs with no collisions.
+With this and the fixes below, the final version did much better. These numbers are from our simulator, which runs the real robot code on a virtual track:
+
+| 8 runs each | First version | Final version |
+|---|---|---|
+| Track with an obstacle | 2 finished, 54 collisions | **8 finished, 0 collisions** |
+| Track without an obstacle | 1 finished, 23 collisions | **8 finished, 0 collisions** |
 
 ## Other problems we solved
 

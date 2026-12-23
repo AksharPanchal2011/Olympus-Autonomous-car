@@ -1,111 +1,105 @@
-# Olympus: Autonomous Car
+<div align="center">
 
-A small self-driving car built by **Team Olympus** for the Proof of Concept (PoC) round of **Robofest 6.0**.
+# OLYMPUS
 
-It drives a model road using one wide-angle camera, an IMU and two ultrasonic sensors. All the decisions are made on board by a Raspberry Pi, using classic computer vision with no neural network and no cloud.
+**A self-driving car, designed and built by Team Olympus for Robofest Gujarat 6.0**
 
-![CAD model of the Olympus car: body shell above the base plate](docs/images/car-cad.png)
+Akshar Panchal · Dhrishat Shah · Aaron Gondaliya · Vedan Maheshwari
 
-*The CAD model of our 3D-printed car: body shell and base plate.*
+<img src="media/driving.gif" alt="The Olympus car driving on a taped practice track" width="640">
 
-<!-- Add a photo of the real car and the demo video here -->
+**[▶ Watch the 50-second showcase](media/olympus-showcase.mp4)**
+
+</div>
+
+---
+
+Olympus is a 20 cm car that reads the road through a single camera. It finds its lane, looks out for traffic lights, signs and obstacles, and decides what to do next. Everything runs on the car itself, with no cloud and no pre-trained AI model.
+
+We designed the body, 3D printed it, wired the electronics and built the software around it for the **Proof of Concept round**. The result is still to be announced.
+
+## See it in action
+
+<table>
+<tr>
+<td width="34%" align="center"><img src="media/traffic-light.gif" alt="The car waits at a red signal and drives off when it turns green" width="260"></td>
+<td width="66%" align="center"><img src="media/simulation.gif" alt="Simulation of the Olympus car completing the competition mission" width="520"></td>
+</tr>
+<tr>
+<td align="center"><b>Real car</b><br>Red means wait, green means go. We used a phone as the traffic light.</td>
+<td align="center"><b>Simulation</b><br>The full mission we planned: signals, school zone, roundabout, obstacles and parking.</td>
+</tr>
+</table>
+
+## The car
+
+<table>
+<tr>
+<td width="50%"><img src="media/car.jpg" alt="The real Olympus car seen from behind"></td>
+<td width="50%"><img src="docs/images/car-cad.png" alt="CAD model of the body shell above the base plate"></td>
+</tr>
+<tr>
+<td align="center">What we built</td>
+<td align="center">What we designed</td>
+</tr>
+</table>
 
 | | |
 |---|---|
-| **Event** | Robofest 6.0, PoC round |
-| **Result** | Awaited |
-| **Size** | About 20 × 18 cm |
-| **Brain** | Raspberry Pi 5, 4 GB (vision and decisions) + ESP32 (motors, servo, IMU) |
-| **Body** | 3D printed in PLA |
+| **Brain** | Raspberry Pi 5 (4 GB) |
+| **Reflexes** | ESP32, which controls the motors and servo |
+| **Eyes** | Camera Module 3 Wide on a servo, so it can look left and right |
+| **Distance** | Two ultrasonic sensors in the front |
+| **Balance and direction** | BNO055 IMU |
+| **Movement** | BO motors, four wheels, MDD3A motor driver |
 | **Power** | 3 × 18650 cells |
-| **Code** | Python and Arduino C++ |
+| **Body** | Our own design, 3D printed in PLA |
 
-## What it is built to do
+## What we designed it to do
 
-| Feature | How |
-|---|---|
-| Lane following | Finds the two black tapes on a white floor and steers along the centre between them |
-| Curves | Looks ahead along the lane and slows down as the steering increases |
-| 90° turns | Stops, turns the camera left and right to find the road, then pivots with the IMU measuring the angle |
-| Moving obstacles | Stops and waits for them to clear the road |
-| Static obstacles | Overtakes, then returns to its lane |
-| Traffic lights | Stops on red, slows on yellow, goes on green |
-| Signs | Waits at STOP signs and slows down in school zones |
-| Emergency vehicle | Gives way to a flashing red and blue light |
-| Zebra crossing | Recognises the stripes so it doesn't mistake them for lane lines |
-| Roundabout and junction | Follows a planned route, using the IMU when the lines are out of view |
-| Finish line | Recognises the end of the lap and stops |
+- **Follow a lane** through straights, curves and 90° turns
+- **Look before turning**, by pointing its camera left and right to find the road
+- **Obey traffic lights and signs**, including STOP signs and school zones
+- **Wait for moving obstacles** and **overtake ones that stay still**
+- **Give way** to an emergency vehicle's flashing lights
+- **Handle a roundabout, junction and zebra crossing**
 
-## How it fits together
+## How it thinks
 
 ```mermaid
 flowchart LR
-    CAM[Camera Module 3 Wide] --> PI
-    US[2x ultrasonic sensors] --> PI
-    PI[Raspberry Pi 5<br/>vision and decisions] <-->|USB serial| ESP[ESP32<br/>real-time control]
-    IMU[BNO055 IMU] --> ESP
-    ESP --> DRV[MDD3A motor driver] --> MOT[Left and right BO motors]
-    ESP --> SERVO[Camera servo]
+    SEE[<b>See</b><br/>camera, ultrasonics, IMU] --> THINK[<b>Think</b><br/>Raspberry Pi 5 finds the lane,<br/>signals and obstacles]
+    THINK --> ACT[<b>Act</b><br/>ESP32 drives the motors<br/>and turns the camera]
+    ACT --> SEE
 ```
 
-The Pi does the thinking. The ESP32 handles the jobs that need steady timing. If the ESP32 hears no motor command for half a second, it stops the car by itself.
+Many times a second, the car takes a picture, picks out the black lane tape, works out where it is on the road, and corrects its steering. The full explanation is in [How it works](docs/how-it-works.md).
 
-## Results
+## The hard part
 
-We tested the full program in a simulator that runs the real robot code against a virtual track, camera and sensors. These figures are from the **simulator**, comparing our first overtaking code with the final version:
+**Overtaking.** Our first version followed a set of timed moves, and small errors kept adding up. In the simulator, it finished 2 of 8 runs and had 54 collisions. We changed it so the car constantly measures its own position on the road and corrects itself. The final version finished **all 8 runs with no collisions**.
 
-| 8 runs each | First version | Final version |
-|---|---|---|
-| Track with an obstacle | 2 finished, 54 collisions | **8 finished, 0 collisions** |
-| Track without an obstacle | 1 finished, 23 collisions | **8 finished, 0 collisions** |
+**Losing a Raspberry Pi.** Our 8 GB Pi 5 broke during the project, so we moved everything to a 4 GB one and carried on.
 
-In 2 of the 8 runs in each set, the car still missed the red light at the junction. [Our journey](docs/journey.md) explains why, and what we plan to do about it.
+Read [our journey](docs/journey.md) for what else went wrong, how we fixed it, and what's next.
 
-## Quick start
+## Look inside
 
-```bash
-git clone https://github.com/AksharPanchal2011/Olympus-Autonomous-car.git
-cd Olympus-Autonomous-car
+| | |
+|---|---|
+| [`pi/`](pi) | The car's main program |
+| [`firmware/`](firmware/olympus_esp32) | The ESP32 program |
+| [`cad/`](cad) | 3D models of the body (GitHub lets you rotate them in your browser) |
+| [`docs/`](docs) | How it works, our journey, wiring, setup and tuning |
 
-# 1. Flash the ESP32
-arduino-cli compile --upload -p /dev/ttyUSB0 --fqbn esp32:esp32:esp32 firmware/olympus_esp32
+---
 
-# 2. Check every part, with the wheels off the ground
-python3 pi/olympus_test_panel.py
+<div align="center">
 
-# 3. Drive
-python3 pi/olympus_full.py
-```
+**Made by Team Olympus**
 
-Press **SPACE** to switch autopilot on or off, **W A S D** to drive by hand, and **ESC** to quit. The libraries you need and all the controls are in the [setup guide](docs/setup.md).
+Akshar Panchal · Dhrishat Shah · Aaron Gondaliya · Vedan Maheshwari
 
-## What's in this repo
+You're welcome to use our models and code. Please [keep our names on them](LICENSE).
 
-```
-pi/
-  olympus_full.py         Full autopilot
-  olympus_lane.py         Lane following and 90° turns only, good for first tests
-  olympus_test_panel.py   Tests motors, servo, IMU and ultrasonics one at a time
-firmware/
-  olympus_esp32/          ESP32 program
-cad/
-  base_plate.stl          Base the parts are mounted on
-  body_shell.stl          Outer body
-docs/
-  hardware.md             Parts, wiring, pin numbers and 3D printing
-  setup.md                Installing, running and controls
-  how-it-works.md         How the autopilot sees and decides
-  tuning.md               What to measure and adjust
-  journey.md              Problems we hit, and what's next
-```
-
-## Team Olympus
-
-- Akshar Panchal
-- Dhrishat Shah
-- Aaron Gondaliya
-- Vedan Maheshwari
-
-## Licence
-
-[MIT](LICENSE). You are free to use and change this project as long as you keep the credit.
+</div>
