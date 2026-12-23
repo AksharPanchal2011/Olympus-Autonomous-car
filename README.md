@@ -6,7 +6,9 @@
 
 Akshar Panchal · Dhrishat Shah · Aaron Gondaliya · Vedan Maheshwari
 
-<img src="media/driving.gif" alt="The Olympus car driving on a taped practice track" width="640">
+<img src="media/driving.gif" alt="The Olympus car driving itself on a taped practice track" width="640">
+
+*The real car, driving itself on our practice track. The hand is only carrying the battery for the Raspberry Pi.*
 
 **[▶ Watch the 50-second showcase](media/olympus-showcase.mp4)**
 
@@ -52,7 +54,7 @@ We designed the body, 3D printed it, wired the electronics and built the softwar
 | **Distance** | Two ultrasonic sensors in the front |
 | **Balance and direction** | BNO055 IMU |
 | **Movement** | BO motors, four wheels, MDD3A motor driver |
-| **Power** | 3 × 18650 cells |
+| **Power** | 3 × 18650 cells, plus a separate LiPo pack for the Raspberry Pi |
 | **Body** | Our own design, 3D printed in PLA |
 
 ## What we designed it to do
@@ -79,7 +81,7 @@ Many times a second, the car takes a picture, picks out the black lane tape, wor
 
 **Overtaking.** Our first version followed a set of timed moves, and small errors kept adding up. In the simulator, it finished 2 of 8 runs and had 54 collisions. We changed it so the car constantly measures its own position on the road and corrects itself. The final version finished **all 8 runs with no collisions**.
 
-**Losing a Raspberry Pi.** Our 8 GB Pi 5 broke during the project, so we moved everything to a 4 GB one and carried on.
+**Losing a Raspberry Pi.** Our 8 GB Pi 5 broke during the project, so we moved everything to a 4 GB one, gave it its own LiPo battery and carried on.
 
 Read [our journey](docs/journey.md) for what else went wrong, how we fixed it, and what's next.
 
@@ -99,6 +101,8 @@ Read [our journey](docs/journey.md) for what else went wrong, how we fixed it, a
 **Made by Team Olympus**
 
 Akshar Panchal · Dhrishat Shah · Aaron Gondaliya · Vedan Maheshwari
+
+We all worked on both the hardware and the software.
 
 You're welcome to use our models and code. Please [keep our names on them](LICENSE).
 

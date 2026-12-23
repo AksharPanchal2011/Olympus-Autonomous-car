@@ -12,12 +12,13 @@
 | 2 × HC-SR04 ultrasonic sensors | Measure the distance to obstacles in front |
 | MDD3A dual motor driver | Powers the left and right motors |
 | BO motors | Drive the wheels |
-| 3 × 18650 cells | Battery: 11.1 V nominal and 12.6 V fully charged when connected in series |
+| 3 × 18650 cells | Main battery: 11.1 V nominal and 12.6 V fully charged when connected in series |
+| LiPo pack | Separate battery for the Raspberry Pi |
 | 3D-printed PLA base plate and body shell | Chassis |
 
 The car is about 19.7 cm long and 18 cm wide. The two ultrasonic sensors sit in the front face, about 8.5 cm apart. The servo runs from the battery supply, not from the Pi.
 
-We started with an 8 GB Raspberry Pi 5, but it broke, so the car uses a 4 GB one.
+We started with an 8 GB Raspberry Pi 5, but it broke, so the car uses a 4 GB one, powered by its own LiPo pack.
 
 ## ESP32 pins
 

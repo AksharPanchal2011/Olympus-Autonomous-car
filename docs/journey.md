@@ -27,7 +27,7 @@ With this and the fixes below, the final version did much better. These numbers 
 
 ## The Pi that didn't make it
 
-Not every problem was in the code. Our 8 GB Raspberry Pi 5 broke, and we moved the project to a 4 GB one. The program works on a small 640 × 360 picture and doesn't use a neural network, so it doesn't need a lot of memory.
+Not every problem was in the code. Our 8 GB Raspberry Pi 5 broke, and we moved the project to a 4 GB one, powered by its own LiPo pack. The program works on a small 640 × 360 picture and doesn't use a neural network, so it doesn't need a lot of memory.
 
 ## What we learned
 
