@@ -4,16 +4,20 @@ A small self-driving car built by **Team Olympus** for the Proof of Concept (PoC
 
 It drives a model road using one wide-angle camera, an IMU and two ultrasonic sensors. All the decisions are made on board by a Raspberry Pi, using classic computer vision with no neural network and no cloud.
 
-<!-- PHOTO: put a picture in docs/images/ and uncomment the next line -->
-<!-- ![The Olympus car](docs/images/car.jpg) -->
-<!-- VIDEO: [Watch the demo](https://...) -->
+![CAD model of the Olympus car: body shell above the base plate](docs/images/car-cad.png)
+
+*The CAD model of our 3D-printed car: body shell and base plate.*
+
+<!-- Add a photo of the real car and the demo video here -->
 
 | | |
 |---|---|
 | **Event** | Robofest 6.0, PoC round |
 | **Result** | Awaited |
 | **Size** | About 20 × 18 cm |
-| **Brain** | Raspberry Pi (vision and decisions) + ESP32 (motors, servo, IMU) |
+| **Brain** | Raspberry Pi 5, 4 GB (vision and decisions) + ESP32 (motors, servo, IMU) |
+| **Body** | 3D printed in PLA |
+| **Power** | 3 × 18650 cells |
 | **Code** | Python and Arduino C++ |
 
 ## What it is built to do
@@ -38,9 +42,9 @@ It drives a model road using one wide-angle camera, an IMU and two ultrasonic se
 flowchart LR
     CAM[Camera Module 3 Wide] --> PI
     US[2x ultrasonic sensors] --> PI
-    PI[Raspberry Pi<br/>vision and decisions] <-->|USB serial| ESP[ESP32<br/>real-time control]
+    PI[Raspberry Pi 5<br/>vision and decisions] <-->|USB serial| ESP[ESP32<br/>real-time control]
     IMU[BNO055 IMU] --> ESP
-    ESP --> DRV[MDD3A motor driver] --> MOT[Left and right motors]
+    ESP --> DRV[MDD3A motor driver] --> MOT[Left and right BO motors]
     ESP --> SERVO[Camera servo]
 ```
 
@@ -84,8 +88,11 @@ pi/
   olympus_test_panel.py   Tests motors, servo, IMU and ultrasonics one at a time
 firmware/
   olympus_esp32/          ESP32 program
+cad/
+  base_plate.stl          Base the parts are mounted on
+  body_shell.stl          Outer body
 docs/
-  hardware.md             Parts, wiring and pin numbers
+  hardware.md             Parts, wiring, pin numbers and 3D printing
   setup.md                Installing, running and controls
   how-it-works.md         How the autopilot sees and decides
   tuning.md               What to measure and adjust

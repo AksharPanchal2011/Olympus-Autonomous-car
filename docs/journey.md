@@ -20,6 +20,10 @@ With this and the fixes below, the final version finished 8 of 8 simulator runs 
 | The road splits at the roundabout and emergency bay | Use a route plan based on how far the road has turned |
 | Timed turns depend on the motors' exact speed | Measure the angle with the IMU |
 
+## The Pi that didn't make it
+
+Not every problem was in the code. Our 8 GB Raspberry Pi 5 broke, and we moved the project to a 4 GB one. The program works on a small 640 × 360 picture and doesn't use a neural network, so it doesn't need a lot of memory.
+
 ## What we learned
 
 - **Check, don't assume.** Movements that correct themselves using sensors work far better than timed ones.
