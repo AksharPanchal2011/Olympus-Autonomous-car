@@ -1,0 +1,6 @@
+# On Raspberry Pi OS, prefer the apt packages in docs/setup.md (picamera2 needs them).
+numpy
+opencv-python
+pygame
+pyserial
+gpiozero
